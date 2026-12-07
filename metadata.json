@@ -1,0 +1,8 @@
+{
+  "name": "AV QUOTATIONS",
+  "description": "Private quotation management portal for Avdhesh Kumar — client management, GST calculation engine, A4 PDF templates, email dispatch, and secure public sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: 142 69% 56%;
+  --primary-foreground: 144 80% 10%;
+  --primary-text: 142 72% 28%;
+  --accent-green: 142 71% 36%;
+  --background: 140 25% 99%;
+  --surface: 142 45% 96%;
+  --surface-strong: 142 54% 91%;
+  --foreground: 150 32% 11%;
+  --border: 142 22% 88%;
+  --muted-foreground: 148 14% 44%;
+  --radius: 14px;
+}
+
+.dark {
+  --primary: 142 69% 58%;
+  --primary-foreground: 144 80% 10%;
+  --primary-text: 142 70% 62%;
+  --accent-green: 142 69% 58%;
+  --background: 152 28% 7%;
+  --surface: 150 22% 11%;
+  --surface-strong: 150 24% 15%;
+  --foreground: 142 25% 95%;
+  --border: 150 16% 19%;
+  --muted-foreground: 145 14% 64%;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-serif-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .field-line {
+    @apply w-full bg-transparent px-0 py-2 text-sm text-[hsl(var(--foreground))]
+           border-0 border-b border-[hsl(var(--border))] rounded-none shadow-none
+           placeholder:text-[hsl(var(--muted-foreground))]/60 outline-none
+           transition-colors duration-200
+           focus:outline-none focus-visible:outline-none focus:border-[hsl(var(--primary-text))] focus:ring-0;
+  }
+
+  .field-line:disabled {
+    @apply border-dashed opacity-60 cursor-not-allowed;
+  }
+
+  .field-line[aria-invalid="true"] {
+    @apply border-red-500 focus:border-red-600;
+  }
+
+  .field-line:-webkit-autofill,
+  .field-line:-webkit-autofill:hover,
+  .field-line:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: hsl(var(--foreground)) !important;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 10mm 16mm 10mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-new-page {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .print-running-footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    z-index: 50 !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
