@@ -290,11 +290,12 @@ export async function generateQuotationPdfBuffer(
     ];
     for (const [k, v] of metaPairs) {
       doc.fillColor(MUTED).font(fBody).fontSize(8.5).text(k, rx, ry, { width: 85 });
+      const labelEndY = doc.y;
       doc.fillColor(TEXT).font(fBold).fontSize(8.5).text(v, rx + 85, ry, {
         width: halfW - 93,
         align: 'right',
       });
-      ry += 14;
+      ry = Math.max(ry + 14, labelEndY + 2, doc.y + 2);
     }
 
     y = Math.max(cy, ry) + 14;
@@ -572,15 +573,19 @@ export async function generateQuotationPdfBuffer(
         if (bank.ifsc) bankRows.push(['IFSC:', bank.ifsc]);
         if (bank.upi) bankRows.push(['UPI ID:', bank.upi]);
 
+        const labelColW = 86;
+        const valueColW = Math.max(80, infoLeftW - labelColW);
         for (const [label, value] of bankRows) {
           doc.fillColor(TEXT).font(fBold).fontSize(8).text(label, left, iy, {
-            width: 68,
+            width: labelColW - 6,
             continued: false,
           });
-          doc.fillColor(MUTED).font(fBody).fontSize(8).text(value, left + 68, iy, {
-            width: Math.max(80, infoLeftW - 68),
+          const labelEndY = doc.y;
+          doc.fillColor(MUTED).font(fBody).fontSize(8).text(value, left + labelColW, iy, {
+            width: valueColW,
           });
-          iy = doc.y + 2;
+          const valueEndY = doc.y;
+          iy = Math.max(labelEndY, valueEndY) + 3;
         }
         iy += 3;
       }
