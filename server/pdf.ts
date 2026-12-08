@@ -316,13 +316,13 @@ export async function generateQuotationPdfBuffer(
     // 4. ITEMS TABLE
     const colWidths = {
       idx: 22,
-      desc: 196,
-      qty: 38,
-      unit: 34,
+      desc: 174,
+      qty: 40,
+      unit: 54,
       rate: 66,
       disc: 46,
       tax: 36,
-      amount: contentW - (22 + 196 + 38 + 34 + 66 + 46 + 36),
+      amount: contentW - (22 + 174 + 40 + 54 + 66 + 46 + 36),
     };
 
     const drawTableHeader = (startY: number) => {
@@ -334,9 +334,9 @@ export async function generateQuotationPdfBuffer(
       x += colWidths.idx;
       doc.text('ITEM & DESCRIPTION', x, startY + 8, { width: colWidths.desc - 4 });
       x += colWidths.desc;
-      doc.text('QTY', x, startY + 8, { width: colWidths.qty - 4, align: 'right' });
+      doc.text('QTY', x, startY + 8, { width: colWidths.qty - 6, align: 'right' });
       x += colWidths.qty;
-      doc.text('UNIT', x + 4, startY + 8, { width: colWidths.unit - 4 });
+      doc.text('UNIT', x + 6, startY + 8, { width: colWidths.unit - 6, lineBreak: false });
       x += colWidths.unit;
       doc.text('RATE', x, startY + 8, { width: colWidths.rate - 4, align: 'right' });
       x += colWidths.rate;
@@ -381,11 +381,15 @@ export async function generateQuotationPdfBuffer(
       x += colWidths.desc;
 
       doc.fillColor(TEXT).font(fBody).fontSize(8).text(formatNumberIN(item.quantityNum, item.quantityNum % 1 === 0 ? 0 : 2), x, y + 6, {
-        width: colWidths.qty - 4,
+        width: colWidths.qty - 6,
         align: 'right',
       });
       x += colWidths.qty;
-      doc.fillColor(MUTED).text(item.unit, x + 4, y + 6, { width: colWidths.unit - 4 });
+      doc.fillColor(MUTED).text(item.unit, x + 6, y + 6, {
+        width: colWidths.unit - 6,
+        lineBreak: false,
+        ellipsis: true,
+      });
       x += colWidths.unit;
       doc.fillColor(TEXT).text(formatNumberIN(item.rateNum), x, y + 6, {
         width: colWidths.rate - 4,
@@ -438,9 +442,12 @@ export async function generateQuotationPdfBuffer(
     let ly = y;
     doc.fillColor(MUTED).font(fBold).fontSize(7.5).text('AMOUNT IN WORDS', left, ly);
     ly += 11;
-    doc.fillColor(TEXT).font(fBold).fontSize(8.5).text(quotation.totals.amountInWords, left, ly, {
-      width: leftNoteW,
-    });
+    doc.fillColor(TEXT).font(fBold).fontSize(8.5).text(
+      quotation.totals.amountInWords.replace(/^Indian Rupees\s+/i, ''),
+      left,
+      ly,
+      { width: leftNoteW },
+    );
     ly = doc.y + 12;
 
     if (quotation.taxMode !== 'none' && quotation.totals.taxBreakup.length > 0) {
@@ -727,21 +734,13 @@ export async function generateQuotationPdfBuffer(
 
       footerColumns.forEach((col, colIdx) => {
         const bx = left + colIdx * boxW;
-        if (colIdx > 0) {
-          doc
-            .moveTo(bx, boxY)
-            .lineTo(bx, boxY + boxH)
-            .strokeColor('#E2E8F0')
-            .lineWidth(0.6)
-            .stroke();
-        }
         drawFooterIcon(col.kind, bx + 14, boxY + boxH / 2);
         doc
           .fillColor('#475569')
           .font(fBody)
           .fontSize(7.5)
           .text(col.text, bx + 24, boxY + 8, {
-            width: boxW - 30,
+            width: boxW - 28,
             lineBreak: false,
             ellipsis: true,
           });

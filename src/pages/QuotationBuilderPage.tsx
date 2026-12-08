@@ -13,6 +13,7 @@ import {
 import { toast } from 'sonner';
 import { ModalDialog, SkeletonRows } from '../components/common/CommonUI';
 import { LineInput, LineSearch, LineSelect, LineTextarea } from '../components/form/LineFields';
+import { UnitCombobox } from '../components/form/UnitCombobox';
 import {
   ApiError,
   apiRequest,
@@ -53,15 +54,6 @@ interface QuotationBuilderPageProps {
   initialTemplateId?: string;
   onNavigate: (path: string) => void;
 }
-
-const UNIT_OPTIONS = [
-  { value: 'nos', label: 'nos' },
-  { value: 'hrs', label: 'hrs' },
-  { value: 'days', label: 'days' },
-  { value: 'months', label: 'months' },
-  { value: 'pcs', label: 'pcs' },
-  { value: 'lot', label: 'lot' },
-];
 
 const TAX_OPTIONS = [
   { value: '0', label: '0%' },
@@ -500,7 +492,7 @@ export const QuotationBuilderPage: React.FC<QuotationBuilderPageProps> = ({
         name: it.name.trim(),
         description: it.description.trim(),
         quantity: Number(it.quantity) || 1,
-        unit: it.unit,
+        unit: it.unit.trim() || 'nos',
         rate: Number(it.rate) || 0,
         discountType: it.discountType,
         discount: Number(it.discount) || 0,
@@ -880,11 +872,10 @@ export const QuotationBuilderPage: React.FC<QuotationBuilderPageProps> = ({
                         mono
                         error={errors[`item_${idx}_qty`]}
                       />
-                      <LineSelect
+                      <UnitCombobox
                         label="Unit"
                         value={item.unit}
-                        onChange={(e) => updateItem(idx, { unit: e.target.value })}
-                        options={UNIT_OPTIONS}
+                        onChange={(unit) => updateItem(idx, { unit })}
                       />
                       <LineInput
                         label="Rate"

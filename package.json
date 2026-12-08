@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/lib/calc.test.ts src/lib/number-to-words.test.ts src/lib/security.test.ts src/lib/cache.test.ts server/mongo.test.ts server/pdf.test.ts"
+    "test": "tsx --test src/lib/calc.test.ts src/lib/number-to-words.test.ts src/lib/security.test.ts src/lib/cache.test.ts src/lib/units.test.ts server/mongo.test.ts server/pdf.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

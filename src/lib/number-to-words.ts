@@ -92,19 +92,19 @@ export function amountInWordsINR(
   const whole = abs.floor().toNumber();
   const paise = abs.minus(whole).times(100).round().toNumber();
 
-  const unitName = currency === 'INR' ? 'Indian Rupees' : `${currency}`;
   const subUnitName = currency === 'INR' ? (paise === 1 ? 'Paisa' : 'Paise') : (paise === 1 ? 'Cent' : 'Cents');
 
   const wholeWords = integerToIndianWords(whole);
   const prefix = negative ? 'Minus ' : '';
+  const currencyPrefix = currency === 'INR' ? '' : `${currency} `;
 
   if (paise > 0) {
     const paiseWords = twoDigitsToWords(paise);
     if (whole === 0) {
-      return `${prefix}${unitName} Zero and ${paiseWords} ${subUnitName} Only`;
+      return `${prefix}${currencyPrefix}Zero and ${paiseWords} ${subUnitName} Only`;
     }
-    return `${prefix}${unitName} ${wholeWords} and ${paiseWords} ${subUnitName} Only`;
+    return `${prefix}${currencyPrefix}${wholeWords} and ${paiseWords} ${subUnitName} Only`;
   }
 
-  return `${prefix}${unitName} ${wholeWords} Only`;
+  return `${prefix}${currencyPrefix}${wholeWords} Only`;
 }

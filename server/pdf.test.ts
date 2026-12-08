@@ -43,7 +43,13 @@ test('generateQuotationPdfBuffer places Terms & Conditions on a dedicated new pa
       contactPerson: 'Neha',
       state: 'Haryana',
     },
-    items: calc.items,
+    items: [
+      {
+        ...calc.items[0],
+        quantityNum: 36,
+        unit: 'Months',
+      },
+    ],
     totals: calc.totals,
     terms: ['This quotation is valid for 15 days.', 'Payment due within 7 days of milestone.'],
     notes: 'Thank you for considering our proposal.',
@@ -52,6 +58,10 @@ test('generateQuotationPdfBuffer places Terms & Conditions on a dedicated new pa
     paymentInfo: DEFAULT_SETTINGS.bank,
   };
 
+  assert.ok(
+    !calc.totals.amountInWords.includes('Indian Rupees'),
+    `amountInWords should not include Indian Rupees prefix, got: ${calc.totals.amountInWords}`,
+  );
   const buf = await generateQuotationPdfBuffer(payload, DEFAULT_SETTINGS);
   const raw = buf.toString('latin1');
   assert.ok(raw.startsWith('%PDF-'), 'Should emit valid PDF header');

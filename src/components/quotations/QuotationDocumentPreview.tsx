@@ -250,7 +250,7 @@ export const QuotationDocumentPreview: React.FC<PreviewDocumentProps> = ({
                   <td className="py-3 px-2.5 align-top text-right font-mono-num">
                     {formatNumberIN(item.quantityNum, item.quantityNum % 1 === 0 ? 0 : 2)}
                   </td>
-                  <td className="py-3 px-2.5 align-top text-slate-600">{item.unit}</td>
+                  <td className="py-3 px-2.5 align-top text-slate-600 whitespace-nowrap">{item.unit}</td>
                   <td className="py-3 px-2.5 align-top text-right font-mono-num">
                     {formatNumberIN(item.rateNum)}
                   </td>
@@ -281,7 +281,7 @@ export const QuotationDocumentPreview: React.FC<PreviewDocumentProps> = ({
                 Amount in Words
               </p>
               <p className="text-xs font-semibold text-slate-900 mt-1 leading-relaxed">
-                {totals.amountInWords}
+                {totals.amountInWords.replace(/^Indian Rupees\s+/i, '')}
               </p>
             </div>
 
@@ -513,12 +513,12 @@ export const QuotationDocumentPreview: React.FC<PreviewDocumentProps> = ({
         </div>
       </div>
 
-      {/* FOOTER (3 equal boxes with icons, repeated on every printed page) */}
+      {/* FOOTER (3 columns with icons, repeated on every printed page, no vertical lines) */}
       <footer
         data-testid="quotation-footer"
         className="print-running-footer border-t border-slate-200 bg-white"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x print:divide-y-0 print:divide-x divide-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3">
           <div className="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] text-slate-600 min-w-0">
             <Globe className="w-3.5 h-3.5 text-[#16A34A] shrink-0" aria-hidden="true" />
             <span className="truncate">{owner.website || '—'}</span>

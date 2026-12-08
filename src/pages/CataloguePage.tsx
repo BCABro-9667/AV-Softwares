@@ -8,6 +8,7 @@ import {
   SkeletonRows,
 } from '../components/common/CommonUI';
 import { LineInput, LineSearch, LineSelect, LineTextarea } from '../components/form/LineFields';
+import { UnitCombobox } from '../components/form/UnitCombobox';
 import {
   apiRequest,
   cachedApiRequest,
@@ -103,7 +104,7 @@ export const CataloguePage: React.FC = () => {
       type: form.type,
       name: form.name.trim(),
       description: form.description.trim(),
-      unit: form.unit,
+      unit: form.unit.trim() || 'nos',
       rate: Number(form.rate) || 0,
       taxPercent: Number(form.taxPercent) || 0,
       hsnSac: form.hsnSac.trim(),
@@ -305,18 +306,10 @@ export const CataloguePage: React.FC = () => {
           />
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <LineSelect
+            <UnitCombobox
               label="Unit"
               value={form.unit}
-              onChange={(e) => setForm({ ...form, unit: e.target.value })}
-              options={[
-                { value: 'lot', label: 'lot' },
-                { value: 'nos', label: 'nos' },
-                { value: 'hrs', label: 'hrs' },
-                { value: 'days', label: 'days' },
-                { value: 'months', label: 'months' },
-                { value: 'pcs', label: 'pcs' },
-              ]}
+              onChange={(unit) => setForm({ ...form, unit })}
             />
             <LineInput
               label="Rate"

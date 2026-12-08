@@ -532,7 +532,9 @@ export const QuotationDetailPage: React.FC<QuotationDetailPageProps> = ({
                   <span className="text-[hsl(var(--muted-foreground))] font-semibold uppercase text-[10px]">
                     Amount in Words
                   </span>
-                  <p className="font-medium mt-1">{quotation.totals.amountInWords}</p>
+                  <p className="font-medium mt-1">
+                    {quotation.totals.amountInWords.replace(/^Indian Rupees\s+/i, '')}
+                  </p>
                 </div>
                 {quotation.paymentTerms && (
                   <p className="text-[hsl(var(--muted-foreground))]">
