@@ -319,7 +319,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             data-testid="topbar-greeting"
             className="ml-auto flex items-center gap-2.5 min-w-0 shrink-0"
           >
-            <span className="text-sm font-semibold text-[hsl(var(--foreground))] truncate">
+            <span className="text-sm font-semibold text-[hsl(var(--accent-green))] truncate">
               Hi Avdhesh, {greeting}
             </span>
             <span className="hidden md:inline text-[hsl(var(--muted-foreground))]">·</span>

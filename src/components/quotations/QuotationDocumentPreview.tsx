@@ -129,15 +129,19 @@ export const QuotationDocumentPreview: React.FC<PreviewDocumentProps> = ({
           />
           <div>
             <h1 className="text-lg font-bold text-[#0B1F3A] tracking-tight">{owner.brandName}</h1>
-            <p className="text-xs text-slate-600">
-              {owner.name} · {owner.designation}
-            </p>
-            <p className="text-xs text-slate-500">
-              {owner.address} · {owner.mobile}
-            </p>
-            {owner.gstin && (
-              <p className="text-[11px] font-mono-num text-slate-500 mt-0.5">
-                GSTIN: {owner.gstin}
+            {(owner.name || owner.designation) && (
+              <p className="text-xs text-slate-600">
+                {[owner.name, owner.designation].filter(Boolean).join(' · ')}
+              </p>
+            )}
+            {(owner.mobile || owner.email) && (
+              <p className="text-xs text-slate-500">
+                {[owner.mobile, owner.email].filter(Boolean).join(' · ')}
+              </p>
+            )}
+            {owner.website && (
+              <p className="text-xs text-slate-500">
+                {owner.website}
               </p>
             )}
           </div>

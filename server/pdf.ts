@@ -208,14 +208,24 @@ export async function generateQuotationPdfBuffer(
     }
     const brandX = logoBuf ? left + 52 : left + 14;
     doc.fillColor(NAVY).font(fBold).fontSize(16).text(settings.profile.brandName, brandX, y);
-    doc.fillColor(MUTED).font(fBody).fontSize(8.5).text(
-      `${settings.profile.name} · ${settings.profile.designation}`,
-      brandX,
-      y + 20,
-    );
-    doc.text(`${settings.profile.address} · ${settings.profile.mobile}`, brandX, y + 32);
-    if (settings.gst.enabled && settings.gst.gstin) {
-      doc.text(`GSTIN: ${settings.gst.gstin}`, brandX, y + 44);
+    let headerTextY = y + 20;
+    const identityHeaderLine = [settings.profile.name, settings.profile.designation]
+      .filter(Boolean)
+      .join(' · ');
+    if (identityHeaderLine) {
+      doc.fillColor(MUTED).font(fBody).fontSize(8.5).text(identityHeaderLine, brandX, headerTextY);
+      headerTextY += 12;
+    }
+    const contactHeaderLine = [settings.profile.mobile, settings.profile.email]
+      .filter(Boolean)
+      .join(' · ');
+    if (contactHeaderLine) {
+      doc.fillColor(MUTED).font(fBody).fontSize(8.5).text(contactHeaderLine, brandX, headerTextY);
+      headerTextY += 12;
+    }
+    if (settings.profile.website) {
+      doc.fillColor(MUTED).font(fBody).fontSize(8.5).text(settings.profile.website, brandX, headerTextY);
+      headerTextY += 12;
     }
 
     doc.fillColor(NAVY).font(fBold).fontSize(18).text('QUOTATION', left, y, {
